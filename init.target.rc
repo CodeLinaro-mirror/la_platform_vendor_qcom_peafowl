@@ -48,7 +48,7 @@ on fs
 
 on post-fs
     start qseecomd
-    exec - system system -- /vendor/bin/init.qti.qseecomd.sh
+#    exec - system system -- /vendor/bin/init.qti.qseecomd.sh
     write /dev/ipa 1
 
 service sec_nvm /vendor/bin/sec_nvm
