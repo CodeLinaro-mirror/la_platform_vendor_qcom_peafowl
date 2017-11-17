@@ -142,7 +142,7 @@ PRODUCT_COPY_FILES += \
     device/qcom/sdm670/init.qti.qseecomd.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.qti.qseecomd.sh
 
 # MSM IRQ Balancer configuration file
-PRODUCT_COPY_FILES += device/qcom/sdm845/msm_irqbalance.conf:$(TARGET_COPY_OUT_VENDOR)/etc/msm_irqbalance.conf
+PRODUCT_COPY_FILES += device/qcom/sdm670/msm_irqbalance.conf:$(TARGET_COPY_OUT_VENDOR)/etc/msm_irqbalance.conf
 
 # Camera configuration file. Shared by passthrough/binderized camera HAL
 PRODUCT_PACKAGES += camera.device@3.2-impl
@@ -189,6 +189,11 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.sensor.relative_humidity.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.relative_humidity.xml \
     frameworks/native/data/etc/android.hardware.sensor.hifi_sensors.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.hifi_sensors.xml
 
+#Enable debug libraries
+ifeq ($(TARGET_BUILD_VARIANT),userdebug)
+PRODUCT_PACKAGES += libstagefright_debug \
+                    libmediaplayerservice_debug
+endif
 
 # Kernel modules install path
 KERNEL_MODULES_INSTALL := dlkm
@@ -209,5 +214,8 @@ KMGK_USE_QTI_SERVICE := true
 
 # dm-verity definitions
 ifneq ($(BOARD_AVB_ENABLE), true)
-	PRODUCT_SUPPORTS_VERITY := true
+    PRODUCT_SUPPORTS_VERITY := true
 endif
+
+#Enable DuerOS for voiceUI
+BOARD_VOICEUI_USE_DUEROS := true
