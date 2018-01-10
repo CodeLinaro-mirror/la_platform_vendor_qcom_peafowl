@@ -56,5 +56,11 @@
     <integer name="config_sms_authorization_timeout_ms">15000</integer>
     <!-- Enable SMS authorization support -->
     <bool name="config_sms_authorization_enabled">true</bool>
+
+   <!-- This file contains only audio specific overrides for overlays -->
+   <!-- When true use the linux /dev/input/event subsystem to detect the switch changes
+         on the headphone/microphone jack. When false use the older uevent framework -->
+   <bool name="config_useDevInputEventForAudioJack">true</bool>
+
 </resources>
 
