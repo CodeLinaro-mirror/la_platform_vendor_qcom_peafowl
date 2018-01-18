@@ -141,6 +141,11 @@ on property:init.svc.per_mgr=running
 on property:sys.shutdown.requested=*
     stop per_proxy
 
+on boot
+    chown system system /sys/class/leds/red/blink
+    chown system system /sys/class/leds/green/blink
+    chown system system /sys/class/leds/blue/blink
+
 on charger
     start hvdcp_opti
 
@@ -198,13 +203,18 @@ service thermal-engine /system/vendor/bin/thermal-engine
 
 service adsprpcd /vendor/bin/adsprpcd
    class main
-   user root
-   group media
+   user system
+   group system
 
 service adsprpcd_audiopd /vendor/bin/adsprpcd audiopd
    class main
    user media
    group media
+
+service cdsprpcd /vendor/bin/cdsprpcd
+   class main
+   user system
+   group system
 
 #service audiod /vendor/bin/audiod
 #   class late_start
