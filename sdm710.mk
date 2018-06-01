@@ -16,7 +16,9 @@ PRODUCT_MODEL := SDM710 for arm64
 TARGET_USES_AOSP := true
 TARGET_USES_AOSP_FOR_AUDIO := false
 TARGET_USES_QCOM_BSP := false
-BOARD_HAVE_QCOM_FM := true
+BOARD_HAVE_QCOM_FM := false
+TARGET_USES_QTIC := false
+TARGET_USES_QTIC_EXTENSION := false
 
 DEVICE_PACKAGE_OVERLAYS += device/qcom/sdm710/overlay
 
@@ -25,7 +27,7 @@ ENABLE_AB ?= true
 
 TARGET_KERNEL_VERSION := 4.9
 
-TARGET_USES_NQ_NFC := true
+TARGET_USES_NQ_NFC := false
 
 # default is nosdcard, S/W button enabled in resource
 PRODUCT_CHARACTERISTICS := nosdcard
@@ -45,7 +47,6 @@ PRODUCT_COPY_FILES += \
     device/qcom/sdm710/seccomp/mediacodec-seccomp.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediacodec.policy \
     device/qcom/sdm710/seccomp/mediaextractor-seccomp.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediaextractor.policy
 
-PRODUCT_BOOT_JARS += tcmiface
 PRODUCT_BOOT_JARS += telephony-ext
 PRODUCT_PACKAGES += telephony-ext
 
@@ -61,12 +62,8 @@ ifneq ($(TARGET_DISABLE_DASH), true)
     PRODUCT_BOOT_JARS += qcmediaplayer
 endif
 
-ifneq ($(strip $(QCPATH)),)
-    PRODUCT_BOOT_JARS += WfdCommon
-endif
-
 # Video platform properties file
-#RODUCT_COPY_FILES += hardware/qcom/media/conf_files/sdm845/system_properties.xml:$(TARGET_COPY_OUT_VENDOR)/etc/system_properties.xml
+#PRODUCT_COPY_FILES += hardware/qcom/media/conf_files/sdm845/system_properties.xml:$(TARGET_COPY_OUT_VENDOR)/etc/system_properties.xml
 
 # Video codec configuration files
 PRODUCT_COPY_FILES += device/qcom/sdm710/media_profiles.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_vendor.xml
