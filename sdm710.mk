@@ -1,6 +1,11 @@
 # Enable AVB 2.0
 BOARD_AVB_ENABLE := true
 
+PRODUCT_SOONG_NAMESPACES += \
+    hardware/google/av \
+    hardware/google/interfaces
+
+
 # Override heap growth limit due to high display density on device
 PRODUCT_PROPERTY_OVERRIDES += \
   dalvik.vm.heapgrowthlimit=256m
@@ -44,7 +49,9 @@ PRODUCT_PACKAGES += libGLES_android
 # Video seccomp policy files
 PRODUCT_COPY_FILES += \
     device/qcom/sdm710/seccomp/mediacodec-seccomp.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediacodec.policy \
-    device/qcom/sdm710/seccomp/mediaextractor-seccomp.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediaextractor.policy
+    device/qcom/sdm710/seccomp/mediaextractor-seccomp.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediaextractor.policy \
+    $(LOCAL_PATH)/seccomp/codec2.software.ext.policy:$(TARGET_COPY_OUT)/etc/seccomp_policy/codec2.software.ext.policy \
+    $(LOCAL_PATH)/seccomp/codec2.vendor.ext.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/codec2.vendor.ext.policy \
 
 PRODUCT_BOOT_JARS += telephony-ext
 PRODUCT_PACKAGES += telephony-ext
@@ -71,6 +78,44 @@ PRODUCT_COPY_FILES += device/qcom/sdm710/media_codecs_performance_sdm710_v0.xml:
 #PRODUCT_COPY_FILES += device/qcom/sdm710/media_codecs_vendor_audio.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_vendor_audio.xml
 
 PRODUCT_PACKAGES += android.hardware.media.omx@1.0-impl
+
+# Codec2.0 system service and libs
+PRODUCT_PACKAGES += \
+    libmedia_codecserviceregistrant \
+    libstagefright_ccodec \
+    vendor.qti.media.c2@1.0-service \
+    vendor.qti.media.c2@1.0-service.rc
+
+# Codec2.0 SW components
+PRODUCT_PACKAGES += \
+    libstagefright_soft_c2avcdec \
+    libstagefright_soft_c2avcenc \
+    libstagefright_soft_c2aacdec \
+    libstagefright_soft_c2aacenc \
+    libstagefright_soft_c2amrnbdec \
+    libstagefright_soft_c2amrnbenc \
+    libstagefright_soft_c2amrwbdec \
+    libstagefright_soft_c2amrwbenc \
+    libstagefright_soft_c2hevcdec \
+    libstagefright_soft_c2g711alawdec \
+    libstagefright_soft_c2g711mlawdec \
+    libstagefright_soft_c2mpeg2dec \
+    libstagefright_soft_c2h263dec \
+    libstagefright_soft_c2h263enc \
+    libstagefright_soft_c2mpeg4dec \
+    libstagefright_soft_c2mpeg4enc \
+    libstagefright_soft_c2mp3dec \
+    libstagefright_soft_c2vorbisdec \
+    libstagefright_soft_c2opusdec \
+    libstagefright_soft_c2vp8dec \
+    libstagefright_soft_c2vp9dec \
+    libstagefright_soft_c2vp8enc \
+    libstagefright_soft_c2vp9enc \
+    libstagefright_soft_c2rawdec \
+    libstagefright_soft_c2flacdec \
+    libstagefright_soft_c2flacenc \
+    libstagefright_soft_c2gsmdec \
+    libstagefright_soft_c2xaacdec \
 
 PRODUCT_PACKAGES += fs_config_files
 
