@@ -56,6 +56,10 @@ mm.enable.smoothstreaming=true
 vendor.mm.enable.qcom_parser=13631487
 persist.mm.enable.prefetch=true
 
+# codec2
+debug.stagefright.ccodec=4
+debug.stagefright.omx_default_rank=1000
+
 #Netflix custom property
 ro.netflix.bsp_rev=Q670-14477-1
 
