@@ -23,6 +23,20 @@ DEVICE_PACKAGE_OVERLAYS += device/qcom/sdm710/overlay
 # Default A/B configuration.
 ENABLE_AB ?= false
 
+ifeq ($(ENABLE_AB),false)
+  # VM Kernel configuration
+  # Enable only for non-A/B for now.
+
+  BOARD_VMKERNEL_ENABLED ?= true
+
+  ifeq ($(BOARD_VMKERNEL_ENABLED), true)
+      BOARD_VMKERNEL_CMDLINE := console=ttyV1 root=/dev/vblock0 rootfstype=ext4 rootwait
+      ifeq ($(BOARD_AVB_ENABLE), true)
+          BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --include_descriptors_from_image $(PRODUCT_OUT)/vmkernel.img
+      endif
+  endif
+endif
+
 TARGET_KERNEL_VERSION := 4.9
 
 TARGET_USES_NQ_NFC := true

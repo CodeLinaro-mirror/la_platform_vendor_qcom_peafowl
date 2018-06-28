@@ -31,6 +31,10 @@ ifeq ($(TARGET_KERNEL_SOURCE),)
 endif
 
 
+ifeq ($(BOARD_VMKERNEL_ENABLED), true)
+     KERNEL_VM_DEFCONFIG := okl4_virtual_platform_sdm670_vm_defconfig
+endif
+
 DTC := $(HOST_OUT_EXECUTABLES)/dtc$(HOST_EXECUTABLE_SUFFIX)
 ifeq ($(PLATFORM_SDK_VERSION), 26)
   UFDT_APPLY_OVERLAY := $(HOST_OUT_EXECUTABLES)/ufdt_apply_overlay$(HOST_EXECUTABLE_SUFFIX)
