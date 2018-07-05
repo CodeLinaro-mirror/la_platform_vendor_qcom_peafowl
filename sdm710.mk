@@ -452,3 +452,6 @@ PRODUCT_PACKAGES += \
         android.hardware.soundtrigger@2.1-impl
 
 # ---- Audio End -----------------------------------------------------------
+
+# Enable vndk-sp Libraries
+PRODUCT_PACKAGES += vndk_package
