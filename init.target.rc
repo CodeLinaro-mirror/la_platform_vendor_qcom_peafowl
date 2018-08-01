@@ -73,6 +73,7 @@ on post-fs-data
     mkdir /data/vendor/hbtp 0750 system system
     mkdir /persist/qti_fp 0700 system system
     mkdir /data/vendor/tloc 0700 system drmrpc
+    mkdir /data/vendor/wifi/wlan_logs 0770 wifi wifi
 
 # For cpusets initialize for Silver Only first and then Silver + Gold
 # Silver Only configuration cannot work with 0-7
