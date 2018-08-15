@@ -32,6 +32,8 @@ BTFM.bin                /dev/block/bootdevice/by-name/bluetooth
 dspso.bin               /dev/block/bootdevice/by-name/dsp
 mdtpsecapp.mbn          /dev/block/bootdevice/by-name/mdtpsecapp
 mdtp.img                /dev/block/bootdevice/by-name/mdtp
+vmkernel.img            /dev/block/bootdevice/by-name/vm-linux
+vmsystem.img            /dev/block/bootdevice/by-name/vm-system
 
 xbl.elf                 /dev/block/bootdevice/by-name/xbl
 xbl_config.elf          /dev/block/bootdevice/by-name/xbl_config
