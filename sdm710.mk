@@ -32,7 +32,7 @@ ifeq ($(ENABLE_AB),false)
   ifeq ($(BOARD_VMKERNEL_ENABLED), true)
       BOARD_VMKERNEL_CMDLINE := console=ttyV1 root=/dev/vblock0 rootfstype=ext4 rootwait
       ifeq ($(BOARD_AVB_ENABLE), true)
-          BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --include_descriptors_from_image $(PRODUCT_OUT)/vmkernel.img
+          BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --include_descriptors_from_image $(PRODUCT_OUT)/vm-linux.img
       endif
   endif
 endif
