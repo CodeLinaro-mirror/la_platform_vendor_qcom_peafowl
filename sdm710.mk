@@ -28,11 +28,18 @@ ifeq ($(ENABLE_AB),false)
   # Enable only for non-A/B for now.
 
   BOARD_VMKERNEL_ENABLED ?= true
+  BOARD_VMSYSTEM_ENABLED ?= true
 
   ifeq ($(BOARD_VMKERNEL_ENABLED), true)
       BOARD_VMKERNEL_CMDLINE := console=ttyV1 root=/dev/vblock0 rootfstype=ext4 rootwait
       ifeq ($(BOARD_AVB_ENABLE), true)
           BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --include_descriptors_from_image $(PRODUCT_OUT)/vm-linux.img
+      endif
+  endif
+
+  ifeq ($(BOARD_VMSYSTEM_ENABLED), true)
+      ifeq ($(BOARD_AVB_ENABLE), true)
+          BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --include_descriptors_from_image $(PRODUCT_OUT)/vm-system.img
       endif
   endif
 endif
