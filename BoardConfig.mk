@@ -21,6 +21,9 @@ TARGET_2ND_CPU_VARIANT := cortex-a75
 
 #Flag for VNDK enforcement
 BOARD_VNDK_VERSION := current
+BUILD_BROKEN_DUP_RULES := true
+BUILD_BROKEN_ANDROIDMK_EXPORTS=true
+BUILD_BROKEN_PHONY_TARGETS := true
 
 #Enable HW based full disk encryption
 TARGET_HW_DISK_ENCRYPTION := true
