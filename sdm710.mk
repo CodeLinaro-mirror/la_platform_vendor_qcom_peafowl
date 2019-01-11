@@ -31,7 +31,7 @@ DEVICE_PACKAGE_OVERLAYS += device/qcom/sdm710/overlay
 endif
 
 # Default A/B configuration.
-ENABLE_AB ?= true
+ENABLE_AB ?= false
 
 TARGET_KERNEL_VERSION := 4.9
 
