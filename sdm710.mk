@@ -27,8 +27,8 @@ ifeq ($(ENABLE_AB),false)
   # VM Kernel configuration
   # Enable only for non-A/B for now.
 
-  BOARD_VMKERNEL_ENABLED ?= true
-  BOARD_VMSYSTEM_ENABLED ?= true
+#  BOARD_VMKERNEL_ENABLED ?= true
+#  BOARD_VMSYSTEM_ENABLED ?= true
 
   ifeq ($(BOARD_VMKERNEL_ENABLED), true)
       BOARD_VMKERNEL_CMDLINE := console=ttyV1 root=/dev/vblock0 rootfstype=ext4 rootwait
