@@ -507,3 +507,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += vndk_package
 
 PRODUCT_COMPATIBLE_PROPERTY_OVERRIDE:=true
+
+###################################################################################
+# This is the End of target.mk file.
+# Now, Pickup BT vendor product.mk files:
+###################################################################################
+$(call inherit-product-if-exists, vendor/qcom/defs/product-defs/legacy/bt*.mk)
+###################################################################################
