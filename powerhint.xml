@@ -76,6 +76,7 @@
             0x40C68130, 0xFFFFFFFA, 0x40C68140, 0xFFFFFFFA, 0x40C68150, 0xFFFFFFFA,
             0x41820000, 0x14"/>
 
+        <!-- same settings for all the power levels intentionally -->
         <!-- qvr level cpu1 gpu1 -->
         <!-- B CPU - Cluster min freq ~.825 Ghz -->
         <!-- B CPU - Cluster max freq ~2.5 Ghz -->
