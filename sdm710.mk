@@ -180,6 +180,10 @@ PRODUCT_HOST_PACKAGES += \
 PRODUCT_PACKAGES_DEBUG += bootctl
 endif
 
+#Healthd packages
+PRODUCT_PACKAGES += \
+    libhealthd.msm
+
 DEVICE_MANIFEST_FILE := device/qcom/sdm710/manifest.xml
 DEVICE_MATRIX_FILE   := device/qcom/common/compatibility_matrix.xml
 DEVICE_FRAMEWORK_MANIFEST_FILE := device/qcom/sdm710/framework_manifest.xml
