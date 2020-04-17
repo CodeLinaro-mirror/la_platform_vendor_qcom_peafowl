@@ -1,3 +1,5 @@
+ALLOW_MISSING_DEPENDENCIES := true
+
 # Default A/B configuration.
 ENABLE_AB ?= true
 # By default this target is new-launch config, so set the default shipping
