@@ -250,9 +250,6 @@ TARGET_USES_QTI_CAMERA2CLIENT := true
 #Add non-hlos files to ota packages
 ADD_RADIO_FILES := true
 
-#To use libhealthd.msm instead of libhealthd.default
-BOARD_HAL_STATIC_LIBRARIES := libhealthd.msm
-
 #Enable DRM plugins 64 bit compilation
 TARGET_ENABLE_MEDIADRM_64 := true
 
@@ -262,7 +259,15 @@ endif
 
 BOARD_VNDK_VERSION:= current
 BUILD_BROKEN_DUP_RULES := true
-BUILD_BROKEN_PHONY_TARGETS := true
+BUILD_BROKEN_PREBUILT_ELF_FILES := true
+include device/qcom/sepolicy/SEPolicy.mk
+BUILD_BROKEN_NINJA_USES_ENV_VARS := SDCLANG_AE_CONFIG SDCLANG_CONFIG SDCLANG_SA_ENABLED SDCLANG_CONFIG_AOSP
+BUILD_BROKEN_NINJA_USES_ENV_VARS += TEMPORARY_DISABLE_PATH_RESTRICTIONS
+BUILD_BROKEN_USES_BUILD_HOST_SHARED_LIBRARY := true
+BUILD_BROKEN_USES_BUILD_HOST_STATIC_LIBRARY := true
+BUILD_BROKEN_USES_BUILD_HOST_EXECUTABLE := true
+BUILD_BROKEN_USES_BUILD_COPY_HEADERS := true
+
 
 #----------------------------------------------------------------------
 # wlan specific
