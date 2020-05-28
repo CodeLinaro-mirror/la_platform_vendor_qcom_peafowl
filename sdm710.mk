@@ -1,5 +1,7 @@
 ALLOW_MISSING_DEPENDENCIES := true
 
+SYSTEMEXT_SEPARATE_PARTITION_ENABLE = true
+
 # Default A/B configuration.
 ENABLE_AB ?= true
 # By default this target is new-launch config, so set the default shipping
