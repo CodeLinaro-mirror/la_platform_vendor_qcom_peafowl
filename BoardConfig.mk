@@ -172,8 +172,8 @@ TARGET_USES_QTI_CAMERA2CLIENT := true
 ADD_RADIO_FILES := true
 
 
-#Enable LM
-TARGET_USES_LM := true
+#Disable LM
+TARGET_USES_LM := false
 
 #Generate DTBO image
 BOARD_KERNEL_SEPARATED_DTBO := true
