@@ -502,6 +502,10 @@ persist.bluetooth.a2dp_offload.disabled=false
 PRODUCT_PROPERTY_OVERRIDES += \
 persist.bluetooth.a2dp_offload.cap=sbc-aac-aptx-aptxhd-ldac
 
+#enable incall music
+PRODUCT_PROPERTY_OVERRIDES += \
+vendor.audio.feature.incall_music.enable=true
+
 # for HIDL related packages
 PRODUCT_PACKAGES += \
         android.hardware.audio@2.0-service \
