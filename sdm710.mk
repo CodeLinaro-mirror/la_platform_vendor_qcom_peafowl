@@ -243,6 +243,10 @@ PRODUCT_COMPATIBLE_PROPERTY_OVERRIDE:=true
 
 TARGET_USES_MKE2FS := true
 
+#vendor prop to disable advanced network scanning
+PRODUCT_PROPERTY_OVERRIDES += \
+    persist.vendor.radio.enableadvancedscan=false
+
 #----------------------------------------------------------------------
 # wlan specific
 #----------------------------------------------------------------------
