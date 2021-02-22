@@ -23,6 +23,9 @@ TARGET_USES_AOSP := false
 TARGET_USES_AOSP_FOR_AUDIO := false
 TARGET_USES_QCOM_BSP := false
 
+#disable GMS for XR
+TARGET_NO_GMS := true
+
 # RRO configuration
 TARGET_USES_RRO := true
 
