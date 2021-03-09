@@ -106,6 +106,9 @@ PRODUCT_PACKAGES += \
     codec2.vendor.ext.policy \
     libavservices_minijail_vendor \
 
+PRODUCT_PACKAGES += android.hardware.keymaster@3.0.vendor
+PRODUCT_PACKAGES += android.hardware.keymaster@4.0.vendor
+PRODUCT_PACKAGES += android.hardware.gatekeeper@1.0.vendor
 
 
 # Codec2.0 SW components
