@@ -795,4 +795,14 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
             <instance>TouchCompanionService</instance>
         </interface>
     </hal>
+    <!-- SXR HAL Service -->
+    <hal format="hidl">
+        <name>vendor.qti.hardware.sxrhal</name>
+        <transport>hwbinder</transport>
+        <version>1.0</version>
+        <interface>
+            <name>ISxrCrypto</name>
+            <instance>sxrhalservice</instance>
+        </interface>
+    </hal>
 </manifest>
