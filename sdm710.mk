@@ -25,7 +25,7 @@ TARGET_USES_QTIC := false
 TARGET_USES_QTIC_EXTENSION := false
 
 DEVICE_PACKAGE_OVERLAYS += device/qcom/sdm710/overlay
-
+PRODUCT_BROKEN_VERIFY_USES_LIBRARIES := true
 # Default A/B configuration.
 ENABLE_AB ?= true
 
