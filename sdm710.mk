@@ -34,7 +34,6 @@ PRODUCT_BUILD_USERDATA_IMAGE := true
 # building the OTA package. We'll build this at a later step. We also don't
 # need to build the OTA tools package (we'll use the one from system build).
 TARGET_SKIP_OTA_PACKAGE := true
-TARGET_SKIP_OTATOOLS_PACKAGE := true
 
 # Enable AVB 2.0
 BOARD_AVB_ENABLE := true
